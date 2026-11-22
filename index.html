@@ -313,7 +313,7 @@ function goTo(k){
   S.cur=k; save(); exam(); toTop(".sheet");
 }
 function toTop(sel){
-  try{ window.toTop("#app"); }catch(e){}
+  try{ if(window.toTop!==toTop) window.toTop("#app"); }catch(e){}
   try{ const el=document.querySelector(sel); if(el) el.scrollIntoView({block:"start"}); }catch(e){}
 }
 document.addEventListener("keydown",e=>{
